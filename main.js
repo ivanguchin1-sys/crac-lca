@@ -29,7 +29,11 @@ $$('#si li').forEach((l, i) => l.style.setProperty('--i', i));
 let vw = innerWidth, vh = innerHeight, por = false;
 const secs = $$('main>section').map(el => ({ el, id: el.id, top: 0, h: 1, p: 0, dk: 'dk' in el.dataset }));
 const by = Object.fromEntries(secs.filter(s => s.id).map(s => [s.id, s]));
-const beats = $$('[data-a]').map(el => { const a = el.dataset.a.split(' ').map(Number); return { el, s: by[el.closest('section').id], i: a[1] <= a[0] ? -9 : (k => k < .065 ? -.015 : k)(mix(a[0], a[1], .3)), o: mix(a[2], a[3], .4), st: -1, n: $$('[data-n]', el) }; });
+// f: la primera frase entra mientras la sección sube; la última se va con la página, así no quedan huecos
+const beats = $$('[data-a]').map(el => { const a = el.dataset.a.split(' ').map(Number); return { el, s: by[el.closest('section').id], f: a[1] > a[0] && a[0] < .1 && !el.previousElementSibling?.matches('.full'), i: a[1] <= a[0] ? -9 : (k => k < .065 ? -.015 : k)(mix(a[0], a[1], .3)), o: a[2] >= .94 ? 9 : mix(a[2], a[3], .4), st: -1, n: $$('[data-n]', el) }; });
+
+// cada frase se queda hasta que entra la siguiente: si frenás en cualquier punto, siempre hay algo para leer
+beats.filter(b => b.el.classList.contains('beat')).forEach((b, k, L) => { const n = L[k + 1]; if (n && n.s === b.s && b.o < 2 && n.i > b.o) b.o = n.i; });
 
 /* ---------- cámara y anatomía por scroll ---------- */
 const DEF = { az: .5, el: .05, d: 7, tx: 0, ty: 0, tz: 0, ox: 0, oy: 0, pd: 1.35, pox: 0, poy: .2, roll: 0, wob: 1, flex: 5, val: 0, rot: 0, drw: 0, tilt: .5, mus: 0, exp: 0, ham: 0, qua: 0, pul: 0, ghost: 0, bone: 1, foot: 1, lig: 1, men: 1, crk: 0, mout: 0, hM: 0, hP: 0, hQ: 0, hH: 0, acl: 1, ten: .3, brk: 0, rec: 0, glo: 0, arad: 1, gra: 0, gpas: 0, gsel: 0, gx: 0, gy: 0, gz: 0, g0: 0, g1: 1, g2: 0, g3: 0, lgz: 0, drT: 0, drF: 0, tun: 0, scr: 0, pf: 1, pv: 0, vis: 1, k: 0, ink: 0, gait: 0, gs: 0, push: 0, twist: 0, jolt: 0 };
@@ -229,7 +233,7 @@ $('#copy').onclick = async e => {
 };
 
 /* ---------- bucle ---------- */
-let gl = false, live = false, q = 1.5, qMax = 1.5, T = 0, last = 0, ys = scrollY, mx = 0, my = 0, px = 0, py = 0, intro = 0, ph = 0, dkO = null, curO = null, nvO = null, visO = -1, hitQ = false, fA = 16, fN = 0, fT = 0;
+let anc = null, rzP = false, gl = false, live = false, q = 1.5, qMax = 1.5, T = 0, last = 0, ys = scrollY, mx = 0, my = 0, px = 0, py = 0, intro = 0, ph = 0, dkO = null, curO = null, nvO = null, visO = -1, hitQ = false, fA = 16, fN = 0, fT = 0;
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { px = e.clientX / vw * 2 - 1; py = e.clientY / vh * 2 - 1; } }, { passive: true });
 const set = (e, k, v) => { const c = e._c || (e._c = {}); if (c[k] !== v) { c[k] = v; k[0] === '-' ? e.style.setProperty(k, v) : e.style[k] = v; } }, txt = (e, v) => { if (e._t !== v) { e._t = v; e.textContent = v; } };
 const el = Object.fromEntries(['ms', 'm1', 'm2', 'm3', 'm4', 'rA', 'rB', 'nw', 'kg', 'roto', 'flash', 'scan', 'pd', 'ring', 'lado', 'pip', 'paso', 'mes', 'gl'].map(i => [i, D.getElementById(i)]));
@@ -244,16 +248,17 @@ function count(b, n) { const t0 = performance.now(); cancelAnimationFrame(b._r);
 function dom(dt) {
   const near = y => y > -vh * .02; let cur = secs[0];
   for (const s of secs) { s.p = (ys - s.top) / Math.max(1, s.h - vh); s.v = ys > s.top - vh && ys < s.top + s.h; if (ys + 34 >= s.top) cur = s; }
+  if (!rzP) { const o = scrollY - cur.top, t = cur.h > vh * 1.05; anc = { s: cur, h: cur.h, t, p: o / (t ? cur.h - vh : cur.h) }; }
   if (cur.dk !== dkO) { dkO = cur.dk; hdr.classList.toggle('dk', dkO); }
   if (cur !== curO) { curO = cur; hdr.style.setProperty('--hb', getComputedStyle(cur.el).backgroundColor); }
   const nv = NAV[cur.id]; if (nv !== nvO) { nvO = nv; navs.forEach((a, i) => i === nv ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); if (nv != null && navs[nv].parentNode.scrollWidth > navs[nv].parentNode.clientWidth) navs[nv].parentNode.scrollTo({ left: navs[nv].offsetLeft - 30, behavior: 'smooth' }); }
   for (const s of strips) if (!s.done) { const r = by[s.sec.id]; if (ys > r.top - vh * 3) { s.done = 1; const m = s.el.dataset.src; $$('img', s.el).forEach(i => i.src = m); } }
   for (const b of beats) {
     if (b.el === el.rA || b.el === el.nw || b.el === hold) { if (br.on) { if (b.st !== 1) { b.st = 1; b.el.classList.remove('in'); b.el.classList.add('past'); } continue; } }
-    const p = b.s.p, st = p < b.i || !live || b.s.top - ys > vh * .55 ? 0 : p > b.o ? 1 : 2; if (st === b.st) continue;
+    const p = b.s.p, st = (b.f ? ys < b.s.top - vh * .22 : p < b.i) || !live || b.s.top - ys > vh * .55 ? 0 : p > b.o ? 1 : 2; if (st === b.st) continue;
     b.el.classList.toggle('in', st === 2); b.el.classList.toggle('past', st === 1); if (st === 2 && b.st >= 0) { b.n.forEach(x => count(x, +x.dataset.n)); if (b.el.classList.contains('beat')) hit('rip'); } b.st = st;
   }
-  el.rB.classList.toggle('in', br.on && br.t > (RM ? 0 : .9) && by.romper.v); 
+  el.rB.classList.toggle('in', br.on && br.t > (RM ? 0 : .6) && by.romper.v); 
 
   let s = by.crac; if (s.v) { fN % 2 || kC.t(RM ? 0 : T, .34 + .2 * cl(s.p)); kC.boom(ss(s.p, .38, .98)); }
   s = by.instante; if (s.v) {
@@ -297,7 +302,7 @@ function knee(dt, la) {
   if (S.push > .01) { const c = (T * .62) % 1, j = ss(c, .12, .3) * (1 - ss(c, .55, .8)); spl.a.drw = j * .15 * S.push; spl.b.drw = j * .02 * S.push; spl.a.ink = 1; spl.b.ink = 0; S.drw += spl.a.drw; }
   // romper
   if (R.p > -.6 && R.p <= 1.02) {
-    if (br.auto) br.hold = true; if (!br.on) { br.f = cl(br.f + dt * (br.hold ? .42 : -.9)); strain(br.f); if (br.f >= 1 || R.p > .76) snap(); }
+    if (br.auto) br.hold = true; if (!br.on) { br.f = cl(br.f + dt * (br.hold ? .42 : -.9)); strain(br.f); if (br.f >= 1 || R.p > .58) snap(); }
     const f = br.f; if (!br.on) { S.ten = .45 + f * .55; S.brk = ss(f, .66, 1) * .5; S.rec = ss(f, .7, 1) * .25; S.drw += f * .07; S.d *= 1 - f * .16; if (!RM) shake = Math.max(shake, f * f * .16); S.glo = f * .8; }
     else { br.t += dt; const e = 1 - Math.exp(-br.t * 9); S.ten = 1; S.brk = 1; S.rec = e * (1 + .35 * Math.exp(-br.t * 4) * Math.sin(br.t * 26)); S.d *= mix(.84, 1.28, 1 - Math.exp(-br.t * 4)); S.drw += .07 * Math.exp(-br.t * 3); S.glo = Math.exp(-br.t * 2); }
     w.burst(br.on && br.t < 7 ? br.t : -1);
@@ -338,7 +343,11 @@ async function boot() {
   } catch (e) { console.warn('Sin 3D:', e.message); gl = false; H.classList.add('nogl'); }
   await fonts; layout(); opt(0); lr = 1; live = true; ys = scrollY; last = performance.now(); H.classList.add('ready'); requestAnimationFrame(tick);
 }
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (live && (H.clientWidth !== vw || Math.abs(innerHeight - vh) > 130 || vw > 820)) layout(); }, 120); });
+// al girar el celular o cambiar la ventana, seguís en la misma parte
+let rz; addEventListener('resize', () => {
+  if (!live) return; if (H.clientWidth !== vw || Math.abs(innerHeight - vh) > 130 || vw > 820) rzP = true; clearTimeout(rz);
+  rz = setTimeout(() => { if (!rzP) return; layout(); if (anc && Math.abs(anc.s.h - anc.h) > 1) { const s = anc.s; ys = s.top + anc.p * (anc.t ? Math.max(1, s.h - vh) : s.h); scrollTo({ top: ys, behavior: 'instant' }); } rzP = false; }, 120);
+});
 new ResizeObserver(() => { if (live) { const y0 = scrollY; for (const s of secs) { const r = s.el.getBoundingClientRect(); s.top = r.top + y0; s.h = r.height; } keys(); } }).observe($('main'));
 boot();
 })();

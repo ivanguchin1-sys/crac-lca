@@ -341,7 +341,7 @@ function init(canvas) {
   size();
 }
 function size(q) {
-  W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, q || (small ? 1.6 : 1.75));
+  W = R.domElement.clientWidth || innerWidth; H = R.domElement.clientHeight || innerHeight; dpr = Math.min(devicePixelRatio || 1, q || (small ? 1.6 : 1.75));
   R.setPixelRatio(dpr); R.setSize(W, H, false); cam.aspect = W / H; cam2.aspect = W / H; cam2.updateProjectionMatrix();
   const px = H * dpr / (2 * Math.tan(13 * Math.PI / 180)); burst.material.uniforms.uPx.value = px; swarm.material.uniforms.uPx.value = px;
 }
