@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crac: el ligamento cruzado</title>
+<meta name="claude:search" content="Página animada en español sobre la rotura del ligamento cruzado anterior. Se recorre con scroll: una rodilla anatómica en 3D, el instante de la rotura, vivir sin ligamento, la cirugía paso a paso, los tipos de injerto, 100 rodillas operadas y la recuperación mes a mes. Colores planos de quirófano, letras gigantes y fotos reales. También: LCA, ACL, rodilla, explicador interactivo.">
+<meta name="description" content="Qué es la rotura del cruzado, qué opciones hay y cómo se vive con y sin cirugía. En 3D y con fotos reales.">
+<meta name="theme-color" content="#d31027">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,900&family=Hanken+Grotesk:wght@500..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="load" role="status"><b>Rodilla</b><span>Armando una de verdad</span></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="flash"></div>
+
+<header>
+ <a href="#crac" aria-label="Volver al inicio">Crac</a>
+ <nav aria-label="Secciones"><a href="#instante">La rotura</a><a href="#sin">Sin operarte</a><a href="#operar">Operarte</a><a href="#injertos">Injertos</a><a href="#meses">Recuperación</a></nav>
+ <button id="snd" aria-pressed="false" aria-label="Sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+</header>
+
+<main>
+<section id="crac" style="--h:210;--bg:var(--sangre)">
+ <div class="pin back"><div class="kin" id="k-crac" data-w="CRAC" aria-hidden="true"></div></div>
+ <div class="pin front">
+  <div class="beat" data-a="-1 -1 .55 .8"><h1 class="l half" data-fx="tear">Se rompió el cruzado</h1><p class="p">Un paso. Un giro. Un ruido.<br>Así es por dentro, y esto es lo que podés hacer.</p></div>
+  <div class="cue" data-a="-1 -1 .1 .25" data-fx="fade"><i></i>Bajá</div>
+ </div>
+</section>
+
+<section id="instante" style="--h:460;--bg:var(--coagulo)">
+ <div class="pin back"><div id="ms" data-a=".03 .09 .97 1" data-fx="fade"><b>00</b><span>milisegundos</span></div></div>
+ <div class="pin front" id="s-instante">
+  <div class="beat" data-a=".06 .11 .24 .28"><h2 class="l half" data-fx="tear">Apoyás el pie.</h2></div>
+  <div class="beat" data-a=".29 .34 .45 .49"><p class="l half" data-fx="tear">La rodilla se mete para adentro.</p></div>
+  <div class="beat" data-a=".50 .55 .66 .70"><p class="l half" data-fx="tear">La tibia gira.</p></div>
+  <div class="beat" data-a=".71 .76 .97 1"><p class="l half" data-fx="tear">Y ya está.</p><p class="p">Un parpadeo dura más del doble.</p></div>
+  <dl id="med" data-a=".08 .13 .97 1" data-fx="fade"><div><dt>Rodilla doblada</dt><dd id="m1">23°</dd></div><div><dt>Hacia adentro</dt><dd id="m2">0°</dd></div><div><dt>Giro de la tibia</dt><dd id="m3">0°</dd></div><div><dt>Golpe contra el piso</dt><dd id="m4">0 × tu peso</dd></div></dl>
+ </div>
+</section>
+
+<section id="adentro" style="--h:430;--bg:#4a0612">
+ <div class="pin front">
+  <div class="beat" data-a=".04 .10 .26 .32"><h2 class="xl" data-fx="tear">Debajo del músculo.</h2></div>
+  <div class="beat" data-a=".38 .44 .54 .60"><p class="xl" data-fx="tear">Debajo del hueso.</p></div>
+  <div class="beat" data-a=".68 .75 .95 1"><p class="l" data-fx="tear">Tres centímetros.</p><p class="p">Es todo lo que mide. Y frena tu pierna en cada giro.</p></div>
+  <div class="lab" data-k="femur"><span>Fémur</span></div><div class="lab" data-k="tibia"><span>Tibia</span></div><div class="lab" data-k="meni"><span>Menisco</span></div><div class="lab hot" data-k="lca"><span>Cruzado anterior</span></div>
+ </div>
+</section>
+
+<section id="romper" style="--h:300;--bg:var(--coagulo)">
+ <div class="pin back"><div class="kin" id="roto" data-w="ROTO" aria-hidden="true"></div></div>
+ <div class="pin front">
+  <div class="beat top" id="rA" data-a=".0 .06 2 3"><h2 class="l" data-fx="tear">¿Cuánto aguanta?</h2></div>
+  <div id="nw" data-a=".04 .1 2 3" data-fx="fade"><b>0</b><span>newtons de fuerza</span><br><span id="kg">0 kilos colgando</span></div>
+  <button id="hold" data-a=".04 .1 2 3" data-fx="fade"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="47" pathLength="100"/></svg>Mantené<br>apretado</button>
+  <div class="beat" id="rB"><p class="p" style="font-size:clamp(20px,2.3vw,34px);max-width:20em">2.160 newtons: 220 kilos colgando de un cordón más fino que tu meñique.</p><p class="p">Muchos escuchan un “pop”. Después se hincha, y la rodilla deja de ser confiable.</p><button class="pill" id="again">Romperlo otra vez</button></div>
+ </div>
+</section>
+
+<section id="prueba" style="--h:380;--bg:#000">
+ <div class="pin front">
+  <div id="mri" data-a=".02 .05 .96 1" data-fx="fade"><figure><img src="img/mri_t1.jpg" alt="Resonancia de una rodilla vista de costado, con el ligamento cruzado anterior roto"><img id="pd" src="img/mri_pd.jpg" alt="La misma rodilla en otra secuencia: el líquido y la inflamación se ven blancos" style="clip-path:inset(0 0 100% 0)"><svg viewBox="0 0 560 854" aria-hidden="true"><path id="ring" pathLength="1" d="M236 470C190 420 268 352 366 338c96-13 136 32 104 86-34 58-178 98-238 40"/></svg><div class="scan" id="scan"></div></figure></div>
+  <div class="beat top" data-a=".08 .14 .30 .35"><h2 class="l half" data-fx="tear">Esto no es un render.</h2></div>
+  <div class="beat" data-a=".38 .44 .60 .65"><p class="l half" data-fx="tear">Acá va una banda negra y tensa.</p></div>
+  <div class="beat" data-a=".68 .74 .96 1"><p class="l half" data-fx="tear">Hay una mancha.</p><p class="p half">Una resonancia real de un cruzado roto. En blanco, el líquido y la inflamación.</p></div>
+ </div>
+</section>
+
+<section id="camino" style="--h:280;--bg:var(--hueso);--ink:var(--tinta)" data-dk>
+ <div class="pin back"><div id="lado"></div></div>
+ <div class="pin front">
+  <div class="sA"><div class="beat top" data-a=".02 .1 2 3"><h2 class="l" data-fx="tear">El mismo empujón</h2></div><div class="lad a" data-a=".12 .2 2 3">Sin ligamento<small>La tibia se escapa para adelante.</small></div></div>
+  <div class="sB"><div class="beat top" data-a=".02 .1 2 3" aria-hidden="true"><p class="l" data-fx="tear">El mismo empujón</p></div><div class="lad b" data-a=".12 .2 2 3">Con injerto<small>La tibia frena.</small></div></div>
+  <button class="grab" id="grab" role="slider" aria-label="Comparar rodilla sin ligamento y rodilla con injerto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button>
+ </div>
+</section>
+
+<section id="sin" style="--h:520;--bg:var(--hueso);--ink:var(--tinta)" data-dk>
+ <div class="pin front">
+  <div class="beat" data-a=".02 .07 .20 .24"><h2 class="xl" data-fx="tear">Se puede vivir sin él.</h2></div>
+  <div class="beat" data-a=".27 .32 .47 .51"><p class="l half" data-fx="tear">El músculo toma su lugar.</p><p class="p half">Los isquiotibiales tiran la tibia para atrás. Justo lo que hacía el cruzado.</p></div>
+  <div class="beat" data-a=".56 .62 .97 1"><h3 class="l half" data-fx="tear">11 años después: empate.</h3>
+   <div class="duo"><p><b data-n="46">+0</b><span>Los que se operaron enseguida</span></p><p><b data-n="45">+0</b><span>Los que empezaron con rehabilitación</span></p></div>
+   <p class="p">Pero 52 de cada 100 del segundo grupo terminaron operándose igual.</p><p class="n">Puntos que mejoró la rodilla, sobre 100, en un ensayo con 121 personas jóvenes y activas.</p></div>
+ </div>
+</section>
+
+<section id="ellos" style="--h:520;--bg:var(--tinta)">
+ <div class="pin front">
+  <div class="beat who" data-a=".01 .07 .21 .26"><figure class="strips" data-src="img/ward.jpg" data-alt="Hines Ward atrapando la pelota con los Steelers" style="--op:35% 40%"></figure><div class="tx"><h3 class="xl" data-fx="tear">Hines Ward</h3><p class="p">Jugó 14 temporadas en la NFL sin un cruzado. Fue el mejor de un Super Bowl.</p></div></div>
+  <div class="beat who" data-a=".25 .31 .45 .50"><figure class="strips" data-src="img/diarra.jpg" data-alt="Alou Diarra corriendo con la camiseta del Charlton" style="--op:32% 30%"></figure><div class="tx"><h3 class="xl" data-fx="tear">Alou Diarra</h3><p class="p">Eligió no operarse. En menos de cuatro meses volvió a jugar. Después sumó más de 60 partidos de liga.</p></div></div>
+  <div class="beat who" data-a=".49 .55 .69 .74"><figure class="strips" data-src="img/elway.jpg" data-alt="John Elway hablando con un micrófono" style="--op:50% 20%"></figure><div class="tx"><h3 class="xl" data-fx="tear">John Elway</h3><p class="p">Sin cruzado izquierdo desde la secundaria. Ganó dos Super Bowls. Después necesitó una prótesis en esa rodilla.</p></div></div>
+  <div class="beat who" data-a=".73 .79 .97 1.01"><figure class="strips" data-src="img/vonn.jpg" data-alt="Lindsey Vonn en un descenso de esquí" style="--op:46% 50%"></figure><div class="tx"><h3 class="xl" data-fx="tear">Lindsey Vonn</h3><p class="p">Corrió un descenso olímpico 9 días después de rompérselo. Duró 13 segundos: caída y fractura de pierna.</p><p class="n">No está confirmado que el ligamento haya causado la caída.</p></div></div>
+ </div>
+</section>
+
+<section id="precio" style="--h:480;--bg:var(--sangre)">
+ <div class="pin front">
+  <div class="beat" data-a=".02 .08 .26 .31"><h2 class="xl" data-fx="tear">El menisco paga.</h2><p class="p half">Cada vez que la rodilla se va, puede romperlo. Ese es el riesgo de verdad.</p></div>
+  <div class="beat" data-a=".36 .42 .60 .65"><h3 class="l" data-fx="tear">¿Volver a competir con giros?</h3>
+   <div class="cien" style="--mk:#fff3e6"><p><b>14</b>de cada 100 sin cirugía</p><div class="f" data-y="14"></div><p><b>43</b>de cada 100 con cirugía</p><div class="f" data-y="43"></div></div>
+   <p class="n">Fútbol, básquet, handball. Los grupos no se sortearon: quien se opera suele querer volver más.</p></div>
+  <div class="beat" data-a=".70 .76 2 3"><h3 class="l" data-fx="tear">Puede andar si…</h3>
+   <ul class="p" id="si"><li>la rodilla no se te va,</li><li>recuperaste la fuerza,</li><li>pasás las pruebas de salto,</li><li>y no hay un menisco para reparar.</li></ul>
+   <p class="n">Lo define quien te revisa. No una página.</p></div>
+ </div>
+</section>
+
+<section id="operar" style="--h:880;--bg:var(--tela)">
+ <div class="pin front">
+  <div class="beat who full" data-a=".0 .045 .17 .21"><figure class="strips" data-src="img/cirugia2.jpg" data-alt="Un cirujano sostiene un tendón con hilos azules durante una reconstrucción de cruzado" style="--op:52% 40%"></figure><div class="tx" style="width:auto"><h2 class="xl" data-fx="tear">No lo cosen.<br>Lo cambian.</h2></div></div>
+  <div class="beat" data-a=".10 .13 .17 .20" style="align-items:flex-end;text-align:right;justify-content:flex-start"><p class="p" style="max-width:12em">Eso que cuelga va a ser el ligamento nuevo.</p></div>
+  <div id="paso" data-a=".23 .26 2 3" data-fx="fade"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="beat" data-a=".24 .28 .36 .39"><h3 class="l half" data-fx="tear">Sacan un tendón tuyo.</h3></div>
+  <div class="beat" data-a=".40 .44 .52 .55"><h3 class="l half" data-fx="tear">Perforan la tibia.</h3></div>
+  <div class="beat" data-a=".56 .60 .67 .70"><h3 class="l half" data-fx="tear">Perforan el fémur.</h3></div>
+  <div class="beat" data-a=".71 .75 .83 .86"><h3 class="l half" data-fx="tear">Pasan el tendón.</h3></div>
+  <div class="beat" data-a=".87 .91 2 3"><h3 class="l half" data-fx="tear">Tornillo y botón.</h3><p class="p half">Queda fijo. Ahora tiene que volverse ligamento.</p></div>
+  <figure id="pip"><div><img src="img/artro1.jpg" alt="Artroscopía: el hilo guía entra al túnel"><img src="img/artro2.jpg" alt="Artroscopía: el tendón con costuras violetas entra al túnel del fémur"><img src="img/artro3.jpg" alt="Artroscopía: el injerto ya colocado"></div><p>Cámara real, dentro de una rodilla</p></figure>
+ </div>
+</section>
+
+<section id="injertos" style="--h:230;--bg:var(--campo)">
+ <div class="pin front">
+  <div class="beat" data-a="-1 -1 2 3">
+   <h2 class="p">Elegí tu repuesto</h2>
+   <div id="gi" aria-live="polite"></div>
+   <div id="tabs" role="tablist" aria-label="Tipos de injerto"></div>
+  </div>
+ </div>
+</section>
+<section class="otras" style="--bg:var(--campo)"><h2 class="l">También existe</h2><ul>
+ <li><h3>Un refuerzo por fuera</h3><p>Una tira de tejido al costado de la rodilla que frena el giro. En jóvenes de alto riesgo bajó las roturas del injerto de 11 a 4 de cada 100.</p></li>
+ <li><h3>Un andamio para que cicatrice</h3><p>El implante BEAR une las puntas rotas con colágeno y tu sangre. Solo se consigue en Estados Unidos.</p></li>
+ <li><h3>Rodilla trabada a 90°</h3><p>Cuatro semanas de rodillera fija para que se pegue solo. Es experimental y hay que empezar en el primer mes.</p></li></ul></section>
+
+<section id="cien" style="--h:270;--bg:var(--iodo);--ink:var(--tinta)" data-dk>
+ <div class="pin front"><div class="beat" data-a="-1 -1 2 3" style="gap:10px"><h2 class="p">De 100 rodillas operadas…</h2><p id="cn" aria-live="polite">81</p><p class="p" id="ct" style="min-height:2.7em;max-width:16em"></p><div id="op"></div></div></div>
+</section>
+
+<section id="meses" style="--h:640;--bg:var(--hueso);--ink:var(--tinta)" data-dk>
+ <div class="pin back"><div id="mes" data-a=".02 .06 .97 1" data-fx="fade"><span>Mes</span><b>0</b></div></div>
+ <div class="pin front">
+  <div class="beat" data-a=".03 .07 .15 .18"><h2 class="l half" data-fx="tear">Estirarla del todo.</h2></div>
+  <div class="beat" data-a=".19 .23 .30 .33"><p class="l half" data-fx="tear">Caminar sin renguear.</p></div>
+  <div class="beat" data-a=".34 .38 .47 .50"><p class="l half" data-fx="tear">Fuerza. Fuerza. Fuerza.</p></div>
+  <div class="beat" data-a=".51 .55 .63 .66"><p class="l half" data-fx="tear">Correr. Saltar.</p></div>
+  <div class="beat" data-a=".67 .71 .79 .82"><p class="l half" data-fx="tear">Frenar. Girar.</p></div>
+  <div class="beat" data-a=".84 .88 .97 1"><p class="l half" data-fx="tear">Recién ahora, la cancha.</p><p class="p half">Hasta el mes 9, cada mes que esperás baja el riesgo a la mitad.</p></div>
+ </div>
+</section>
+
+<section id="vuelta" style="--h:460;--bg:var(--campo)">
+ <div class="pin front">
+  <div class="beat" data-a=".01 .08 .24 .29"><h2 class="l" data-fx="tear">Apurarse sale caro.</h2><div class="duo"><p><b>38</b><span>de cada 100 se lesionaron de nuevo al volver sin pasar las pruebas</span></p><p><b>6</b><span>de cada 100, si las habían pasado</span></p></div></div>
+  <div class="beat who" data-a=".32 .39 .58 .64"><figure class="strips" data-src="img/putellas.jpg" data-alt="Alexia Putellas disputando una pelota con la selección de España" style="--op:58% 40%"></figure><div class="tx"><h3 class="xl" data-fx="tear">Alexia Putellas</h3><p class="p">Se rompió en julio de 2022. Volvió en abril. En agosto era campeona del mundo.</p></div></div>
+  <div class="beat who" data-a=".63 .70 .97 1.01"><figure class="strips" data-src="img/peterson.jpg" data-alt="Adrian Peterson corriendo con la pelota en su partido de regreso" style="--op:30% 40%"></figure><div class="tx"><h3 class="xl" data-fx="tear">Adrian Peterson</h3><p class="p">Esta foto es del día que volvió, ocho meses después. Esa temporada fue el mejor jugador de la NFL.</p><p class="n">Son excepciones con un equipo médico propio. No un calendario para copiar.</p></div></div>
+ </div>
+</section>
+
+<section id="tesoro" style="--h:400;--bg:#4a0612">
+ <div class="pin front">
+  <div class="beat" data-a=".02 .09 .30 .36"><h2 class="xl" data-fx="tear">Operarte no evita la artrosis.</h2></div>
+  <div class="beat" data-a=".42 .49 .68 .73"><p class="l" data-fx="tear">Perder menisco la triplica.</p><div class="duo"><p><b>16</b><span>de cada 100, con el menisco entero</span></p><p><b>50</b><span>de cada 100, si se lo sacaron</span></p></div><p class="n">Artrosis en la radiografía 10 años o más después de operarse el cruzado. 1.554 rodillas.</p></div>
+  <div class="beat mid" data-a=".78 .85 2 3"><p class="xl" data-fx="tear">Cuidalo como al ligamento.</p></div>
+ </div>
+</section>
+
+<section id="final" style="--h:210;--bg:var(--sangre)">
+ <div class="pin front"><div class="beat mid" data-a=".06 .22 2 3"><h2 class="xl" data-fx="tear">No hay una respuesta.</h2></div><div class="beat" data-a=".42 .58 2 3"><p class="xl" data-fx="tear">Está la tuya.</p></div></div>
+</section>
+<section id="fin" style="--bg:var(--hueso);--ink:var(--tinta)" data-dk>
+ <h2 class="l">Preguntale a tu traumatólogo</h2>
+ <ol id="preg"><li>¿Mi rodilla es estable o se va?</li><li>¿Tengo el menisco roto? ¿Se puede reparar?</li><li>¿Puedo probar primero con rehabilitación?</li><li>¿Qué injerto usarías conmigo y por qué?</li><li>¿Me conviene un refuerzo por fuera?</li><li>¿Qué pruebas tengo que pasar para volver?</li></ol>
+ <button class="pill" id="copy">Copiar las preguntas</button>
+ <p class="av">Esta página informa, no diagnostica. Los números describen a grupos de personas en estudios: no son tu probabilidad. Si no podés apoyar la pierna, la rodilla quedó trabada o tenés la pantorrilla hinchada y dolorosa, consultá hoy.</p>
+ <details><summary>De dónde sale cada número</summary><ul id="src">
+  <li><b>Los 40 milisegundos, los ángulos y la fuerza:</b> 10 roturas filmadas en handball y básquet. Koga y col., Am J Sports Med, 2010. <a href="https://pubmed.ncbi.nlm.nih.gov/20595545/">Ver el estudio</a></li>
+  <li><b>2.160 newtons:</b> rodillas donadas de personas de 22 a 35 años. Woo y col., Am J Sports Med, 1991. <a href="https://pubmed.ncbi.nlm.nih.gov/1867330/">Ver el estudio</a></li>
+  <li><b>Medidas del ligamento:</b> Duthon y col., KSSTA, 2006. <a href="https://pubmed.ncbi.nlm.nih.gov/16235056/">Ver el estudio</a></li>
+  <li><b>Empate a los 11 años, y el 52 % que terminó operándose:</b> ensayo KANON, 121 adultos de 18 a 35 años. Lohmander y col., NEJM Evidence, 2023. <a href="https://pubmed.ncbi.nlm.nih.gov/38320141/">Ver el estudio</a></li>
+  <li><b>La rodilla que se va y el menisco:</b> 6 de 7 estudios encontraron la relación. Sommerfeldt y col., OJSM, 2018. <a href="https://pubmed.ncbi.nlm.nih.gov/30057927/">Ver el estudio</a></li>
+  <li><b>14 y 43 de cada 100 vuelven a competir con giros:</b> 101 personas, sin sorteo. Keays y col., Am J Sports Med, 2022. <a href="https://pubmed.ncbi.nlm.nih.gov/35148249/">Ver el estudio</a></li>
+  <li><b>Quién puede andar sin cirugía:</b> Hurd y col., Am J Sports Med, 2008. <a href="https://pubmed.ncbi.nlm.nih.gov/17940141/">Ver el estudio</a></li>
+  <li><b>Quién puede andar sin cirugía, segunda fuente:</b> Moksnes y col., JOSPT, 2008. <a href="https://pubmed.ncbi.nlm.nih.gov/18979658/">Ver el estudio</a></li>
+  <li><b>Rotura del injerto a 10 años: rotuliano 7,7 e isquiotibiales 13:</b> Khan y col., J ISAKOS, 2026. <a href="https://pubmed.ncbi.nlm.nih.gov/41812771/">Ver el estudio</a></li>
+  <li><b>Dolor al arrodillarse a 20 años: 63 y 20:</b> 180 operados. Thompson y col., Am J Sports Med, 2016;44:3083.</li>
+  <li><b>Cuádriceps: un cuarto del riesgo de dolor (RR 0,25):</b> Mouarbes y col., Am J Sports Med, 2019. <a href="https://pubmed.ncbi.nlm.nih.gov/30790526/">Ver el estudio</a></li>
+  <li><b>Cuádriceps: 4,7 de cada 100 en Dinamarca:</b> Lind y col., KSSTA, 2020. <a href="https://pubmed.ncbi.nlm.nih.gov/31641810/">Ver el estudio</a></li>
+  <li><b>Tendón de donante en jóvenes: 25 contra 9,6:</b> Wasserstein y col., Sports Health, 2015. <a href="https://pubmed.ncbi.nlm.nih.gov/26131297/">Ver el estudio</a></li>
+  <li><b>Refuerzo por fuera: de 11 a 4:</b> ensayo STABILITY, con injerto de isquiotibiales. Getgood y col., Am J Sports Med, 2020. <a href="https://pubmed.ncbi.nlm.nih.gov/31940222/">Ver el estudio</a></li>
+  <li><b>Implante BEAR:</b> Murray y col., Am J Sports Med, 2020. <a href="https://pubmed.ncbi.nlm.nih.gov/32298131/">Ver el estudio</a></li>
+  <li><b>Rodilla trabada a 90°:</b> Filbay y col., BJSM, 2023. <a href="https://pubmed.ncbi.nlm.nih.gov/37316199/">Ver el estudio</a></li>
+  <li><b>81, 65 y 55 vuelven al deporte:</b> 69 estudios, 7.556 operados. Ardern y col., BJSM, 2014. <a href="https://pubmed.ncbi.nlm.nih.gov/25157180/">Ver el estudio</a></li>
+  <li><b>15 y 23 se rompen otra vez:</b> Wiggins y col., Am J Sports Med, 2016. <a href="https://pubmed.ncbi.nlm.nih.gov/26772611/">Ver el estudio</a></li>
+  <li><b>Esperar hasta el mes 9, y 38 contra 6:</b> 106 operados. La diferencia entre 38 y 6 quedó al límite de lo que la estadística da por seguro. Grindem y col., BJSM, 2016. <a href="https://pubmed.ncbi.nlm.nih.gov/27162233/">Ver el estudio</a></li>
+  <li><b>Artrosis con y sin menisco: 50 y 16:</b> 16 estudios, 1.554 operados. Claes y col., KSSTA, 2013. <a href="https://pubmed.ncbi.nlm.nih.gov/23100047/">Ver el estudio</a></li>
+  <li><b>Los casos de deportistas</b> salen de notas de prensa. La prótesis de John Elway la contó la prensa, no un informe médico.</li>
+ </ul></details>
+ <details><summary>Créditos de fotos y modelos 3D</summary><ul id="cred">
+  <li>Hines Ward: <a href="https://commons.wikimedia.org/wiki/File:Hines_Ward_making_a_catch.jpg">foto de Keith Allison</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>. Recortada.</li>
+  <li>Alou Diarra: <a href="https://commons.wikimedia.org/wiki/File:Alou_Diarra_in_action_for_Charlton.jpg">foto de Charltonkyle</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. Recortada.</li>
+  <li>John Elway: <a href="https://commons.wikimedia.org/wiki/File:John_Elway_DM-SD-07-13459.jpg">foto de Lance Cpl. William Dubose, Marina de EE. UU.</a>, dominio público. Recortada.</li>
+  <li>Lindsey Vonn: <a href="https://commons.wikimedia.org/wiki/File:2017_Audi_FIS_Ski_Weltcup_Garmisch-Partenkirchen_Damen_-_Lindsey_Vonn_-_by_2eight_-_8SC8740.jpg">foto de Stefan Brending (2eight)</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.en">CC BY-SA 3.0 de</a>. Recortada.</li>
+  <li>Alexia Putellas: <a href="https://commons.wikimedia.org/wiki/File:Putellas_ESP-COL_Paris_2024.png">foto de LHC88</a>, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>. Recortada.</li>
+  <li>Adrian Peterson: <a href="https://commons.wikimedia.org/wiki/File:Adrian_Peterson_broke_Vikings_franchise_rushing_record.jpg">foto de Joe Bielawa</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>. Recortada.</li>
+  <li>Cirugía de cruzado: <a href="https://commons.wikimedia.org/wiki/File:Anterior_cruciate_ligament_reconstruction_(ACL_reconstruction)01.jpg">foto de Phalinn Ooi</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>. Recortada.</li>
+  <li>Artroscopía 1: <a href="https://commons.wikimedia.org/wiki/File:Anterior_cruciate_ligament_repair_1.jpg">foto de Arthroscopist</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. Recortada.</li>
+  <li>Artroscopía 2: <a href="https://commons.wikimedia.org/wiki/File:Anterior_cruciate_ligament_repair_2.jpg">foto de Arthroscopist</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. Recortada.</li>
+  <li>Artroscopía 3: <a href="https://commons.wikimedia.org/wiki/File:Anterior_cruciate_ligament_repair_3.jpg">foto de Arthroscopist</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. Recortada.</li>
+  <li>Resonancia: <a href="https://commons.wikimedia.org/wiki/File:VKB-Riss_MRT_T1_PDW_sag.jpg">foto de Hellerhoff</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>. Recortada.</li>
+  <li>Rodilla en 3D: basada en <a href="https://www.z-anatomy.com/">Z-Anatomy</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, y BodyParts3D, © DBCLS, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Modificada: recortada, animada y con materiales nuevos. Se comparte con la misma licencia.</li>
+ </ul></details>
+</section>
+</main>
+<script src="main.js"></script>
+</body>
+</html>
